@@ -12,15 +12,27 @@ export function ProjectModal({ project, onClose }) {
     >
       {project && (
         <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-          <div className={`pm-cover ${project.grad}`}>
+          <div className={`pm-cover ${project.grad}${project.image ? ' pm-cover-has-img' : ''}`}>
             <button type="button" className="pm-close" onClick={onClose} aria-label="Close modal">
               ✕
             </button>
-            <div className="pm-cover-meta">
-              <span className="cover-badge">{project.badge}</span>
-              <span className="cover-badge">{project.year}</span>
-            </div>
-            <div className="pm-icon">{project.icon}</div>
+            {project.image ? (
+              <>
+                <img src={project.image} alt={project.title} className="pm-cover-img" />
+                <div className="pm-cover-meta pm-cover-meta-float">
+                  <span className="cover-badge">{project.badge}</span>
+                  <span className="cover-badge">{project.year}</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="pm-cover-meta">
+                  <span className="cover-badge">{project.badge}</span>
+                  <span className="cover-badge">{project.year}</span>
+                </div>
+                <div className="pm-icon">{project.icon}</div>
+              </>
+            )}
           </div>
           <div className="pm-body">
             <h3 id="pmTitle">{project.title}</h3>
@@ -82,12 +94,10 @@ export function CommandPaletteModal({
   const commands = [
     { label: 'Go to Home', type: 'Section', run: () => onNavigate('home') },
     { label: 'Go to About Me', type: 'Section', run: () => onNavigate('about') },
-    { label: 'Go to Experience', type: 'Section', run: () => onNavigate('experience') },
-    { label: 'Go to Technical Skills', type: 'Section', run: () => onNavigate('skills') },
-    { label: 'Go to Featured Projects', type: 'Section', run: () => onNavigate('projects') },
-    { label: 'Go to Education', type: 'Section', run: () => onNavigate('education') },
-    { label: 'Go to Certifications', type: 'Section', run: () => onNavigate('certifications') },
-    { label: 'Go to Contact', type: 'Section', run: () => onNavigate('contact') },
+    { label: 'Go to Skills & Technologies', type: 'Section', run: () => onNavigate('skills') },
+    { label: 'Go to My Projects', type: 'Section', run: () => onNavigate('projects') },
+    { label: 'Go to Experience & Learning', type: 'Section', run: () => onNavigate('experience') },
+    { label: 'Go to Let\'s Connect', type: 'Section', run: () => onNavigate('contact') },
     ...PROJECTS.slice(0, 4).map((p) => ({
       label: `Project: ${p.title}`,
       type: 'Project',

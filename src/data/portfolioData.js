@@ -1,11 +1,9 @@
 export const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'certifications', label: 'Certifications' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -16,31 +14,54 @@ export const HERO_ROLES = [
   'AI Systems Builder',
 ];
 
-export const SKILLS = [
+export const EDUCATION_JOURNEY = [
   {
-    icon: '⚡',
-    grad: 'grad-1',
-    title: 'Languages & Frontend',
-    tags: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Java', 'SQL', 'React.js', 'Bootstrap', 'Responsive Design'],
+    period: '2025 – 2027',
+    title: 'Master of Computer Applications (MCA)',
+    org: 'M.I.T, Moradabad · AKTU Lucknow',
+    meta: 'Pursuing · Full-Stack & Cloud',
   },
   {
-    icon: '🛠',
-    grad: 'grad-2',
-    title: 'Backend & APIs',
-    tags: ['Node.js', 'Express.js', 'Spring Boot', 'REST APIs', 'Python', 'FastAPI', 'JWT Auth', 'Agentic AI', 'MVC Architecture'],
+    period: '2022 – 2025',
+    title: 'Bachelor of Computer Applications (BCA)',
+    org: 'D.I.S.T, Dhampur',
+    meta: 'Core CS, DBMS & Web Dev',
   },
   {
-    icon: '🗄',
-    grad: 'grad-3',
-    title: 'Database & Cloud',
-    tags: ['MySQL', 'MongoDB', 'Vercel', 'Render', 'Railway', 'Cloudinary'],
+    period: 'June – July 2026',
+    title: 'Web Development Internship',
+    org: 'Nexorium EdTech',
+    meta: 'MERN Stack & REST APIs',
   },
-  {
-    icon: '🔧',
-    grad: 'grad-4',
-    title: 'Tools & Libraries',
-    tags: ['Git', 'GitHub', 'VS Code', 'Postman'],
-  },
+];
+
+export const SKILL_TABS = [
+  { key: 'all', label: 'All Skills' },
+  { key: 'languages', label: 'Languages' },
+  { key: 'web', label: 'Web Tech' },
+  { key: 'databases', label: 'Databases' },
+  { key: 'tools', label: 'Tools & Cloud' },
+];
+
+export const SKILL_ITEMS = [
+  { name: 'HTML5', cat: 'web', iconKey: 'html', color: '#e34f26' },
+  { name: 'CSS3', cat: 'web', iconKey: 'css', color: '#1572b6' },
+  { name: 'JavaScript', cat: 'languages', iconKey: 'js', color: '#f7df1e' },
+  { name: 'Core Java', cat: 'languages', iconKey: 'java', color: '#ed8b00' },
+  { name: 'Python', cat: 'languages', iconKey: 'python', color: '#3776ab' },
+  { name: 'React.js', cat: 'web', iconKey: 'react', color: '#61dafb' },
+  { name: 'Node.js', cat: 'web', iconKey: 'node', color: '#339933' },
+  { name: 'Express.js', cat: 'web', iconKey: 'express', color: '#94a3b8' },
+  { name: 'Spring Boot', cat: 'web', iconKey: 'spring', color: '#6db33f' },
+  { name: 'FastAPI', cat: 'web', iconKey: 'fastapi', color: '#009688' },
+  { name: 'Bootstrap', cat: 'web', iconKey: 'bootstrap', color: '#7952b3' },
+  { name: 'MongoDB', cat: 'databases', iconKey: 'mongodb', color: '#47a248' },
+  { name: 'MySQL', cat: 'databases', iconKey: 'mysql', color: '#4479a1' },
+  { name: 'Git & GitHub', cat: 'tools', iconKey: 'git', color: '#f05032' },
+  { name: 'Postman', cat: 'tools', iconKey: 'postman', color: '#ff6c37' },
+  { name: 'Railway', cat: 'tools', iconKey: 'railway', color: '#c084fc' },
+  { name: 'Vercel', cat: 'tools', iconKey: 'vercel', color: '#e2e8f0' },
+  { name: 'Docker', cat: 'tools', iconKey: 'docker', color: '#2496ed' },
 ];
 
 export const PROJECT_FILTERS = [
@@ -53,6 +74,36 @@ export const PROJECT_FILTERS = [
 
 export const PROJECTS = [
   {
+    id: 'attendance',
+    cats: ['mern', 'ai'],
+    grad: 'grad-4',
+    badge: 'AI / Vision',
+    icon: '🤖',
+    year: 'Aug. 2026',
+    title: 'AI Smart Attendance System',
+    image: '/assets/projects/attendance.jpg',
+    previewLabel: 'Real-Time Biometric Face Recognition',
+    previewStats: ['OpenCV / face-api', 'TTS Voice', 'PDF & Excel'],
+    shortDesc:
+      'End-to-end AI facial recognition attendance platform (face-api.js & OpenCV) with TTS voice feedback, multi-camera tracking, Recharts analytics, JWT + OTP recovery, and Docker Compose orchestration.',
+    fullDesc:
+      'End-to-end AI facial recognition attendance platform powered by face-api.js and OpenCV with real-time verification and analytics.',
+    cardTags: ['React 19', 'FastAPI', 'OpenCV', 'Tailwind v4', 'Docker'],
+    modalTags: ['React 19', 'Python / FastAPI', 'OpenCV', 'face-api.js', 'Tailwind CSS v4', 'MySQL / SQLite', 'Docker Compose'],
+    features: [
+      'Real-time facial recognition with TTS voice confirmation feedback',
+      'Multi-camera tracking support and interactive Recharts attendance analytics',
+      'JWT authentication with OTP recovery flow',
+      '1-click Excel/PDF attendance exports & Docker Compose orchestration',
+    ],
+    liveUrl: 'https://ai-smart-attendance-system-red.vercel.app',
+    sourceUrl: 'https://github.com/shekhar847',
+    modalLinks: [
+      { label: 'Live Demo ↗', href: 'https://ai-smart-attendance-system-red.vercel.app', primary: true },
+      { label: 'Source ⌂', href: 'https://github.com/shekhar847' },
+    ],
+  },
+  {
     id: 'seatflow',
     cats: ['java', 'ai', 'tools'],
     grad: 'grad-6',
@@ -60,11 +111,14 @@ export const PROJECTS = [
     icon: '📚',
     year: 'Dec. 2026',
     title: 'SeatFlow — Library Seat & Shift Manager',
+    image: '/assets/projects/seatflow.jpg',
+    previewLabel: 'Multi-Branch Seat & Shift SaaS',
+    previewStats: ['48 Seats Live', 'UPI & QR Gate', 'Owner / Staff RBAC'],
     shortDesc:
-      'Multi-branch SaaS web app for self-study libraries with drag-and-drop floor plan, shift conflict detection, partial payments & UPI/QR PDF receipts, camera QR attendance gate, expense analytics, daily auto-reminders, Owner/Staff RBAC JWT auth, and public inquiry portal.',
+      'Multi-branch SaaS web app for self-study libraries with drag-and-drop floor plan, shift conflict detection, partial payments & UPI/QR PDF receipts, camera QR attendance gate, expense analytics, and public inquiry portal.',
     fullDesc:
       'Full-stack multi-branch SaaS web application built for self-study and reading library owners to manage seats, shifts, partial/full fee collection, renewals, expenses, QR attendance, staff roles, and multi-branch operations.',
-    cardTags: ['Java 17 / Spring Boot', 'React 19 / Vite', 'MySQL', 'JWT + BCrypt', 'QR / Camera Gate', 'Railway'],
+    cardTags: ['Java 17', 'Spring Boot', 'React 19', 'MySQL', 'JWT', 'Railway'],
     modalTags: ['Java 17', 'Spring Boot 4.2', 'React 19', 'Vite 8', 'MySQL', 'JWT + BCrypt', 'html5-qrcode', 'Railway'],
     features: [
       'Interactive floor plan with drag-and-drop seat swap, zone/aisle filters & Dark/Light theme',
@@ -83,72 +137,21 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'acme',
-    cats: ['ai', 'mern'],
-    grad: 'grad-5',
-    badge: 'Agentic AI',
-    icon: '💳',
-    year: 'Aug. 2026',
-    title: 'ACME-IN — Agentic AI Credit Core',
-    shortDesc:
-      'Beyond Scoring: Autonomous Agentic AI credit intelligence platform moving from passive credit checks to continuous agentic management. Features NTC (New-to-Credit) trust scoring, automated bureau error disputes, rate negotiations, pre-default coaching, and AI credit pipelines.',
-    fullDesc:
-      'Autonomous Agentic AI credit intelligence platform moving from passive credit checks to continuous agentic credit management and user advocacy.',
-    cardTags: ['Agentic AI 2.0', 'React.js', 'Python / FastAPI', 'Node.js', 'Tailwind CSS', 'Vercel & Render'],
-    modalTags: ['Agentic AI 2.0', 'React.js', 'Python / FastAPI', 'Node.js', 'Tailwind CSS', 'Vercel & Render'],
-    features: [
-      'NTC (New-to-Credit) alternative trust scoring engine',
-      'Automated credit bureau error dispute detection & drafting',
-      'AI-driven interest rate negotiation & pre-default coaching workflows',
-      'Full-stack React frontend connected to Python/FastAPI & Node.js microservices',
-    ],
-    liveUrl: 'https://acme-in.vercel.app',
-    sourceUrl: 'https://github.com/shekhar847',
-    modalLinks: [
-      { label: 'Live Demo ↗', href: 'https://acme-in.vercel.app', primary: true },
-      { label: 'Source ⌂', href: 'https://github.com/shekhar847' },
-    ],
-  },
-  {
-    id: 'attendance',
-    cats: ['mern', 'ai'],
-    grad: 'grad-4',
-    badge: 'AI / Vision',
-    icon: '🤖',
-    year: 'Aug. 2026',
-    title: 'AI Smart Attendance System',
-    shortDesc:
-      'End-to-end AI facial recognition attendance platform (face-api.js & OpenCV). Features TTS voice feedback, multi-camera tracking, interactive Recharts analytics, JWT auth with OTP recovery, 1-click Excel/PDF exports, and Docker Compose orchestration.',
-    fullDesc:
-      'End-to-end AI facial recognition attendance platform powered by face-api.js and OpenCV with real-time verification and analytics.',
-    cardTags: ['React 19', 'Python / FastAPI', 'OpenCV / face-api', 'Tailwind CSS v4', 'MySQL / SQLite', 'Docker Compose'],
-    modalTags: ['React 19', 'Python / FastAPI', 'OpenCV', 'face-api.js', 'Tailwind CSS v4', 'MySQL / SQLite', 'Docker Compose'],
-    features: [
-      'Real-time facial recognition with TTS voice confirmation feedback',
-      'Multi-camera tracking support and interactive Recharts attendance analytics',
-      'JWT authentication with OTP recovery flow',
-      '1-click Excel/PDF attendance exports & Docker Compose orchestration',
-    ],
-    liveUrl: 'https://ai-smart-attendance-system-red.vercel.app',
-    sourceUrl: 'https://github.com/shekhar847',
-    modalLinks: [
-      { label: 'Live Demo ↗', href: 'https://ai-smart-attendance-system-red.vercel.app', primary: true },
-      { label: 'Source ⌂', href: 'https://github.com/shekhar847' },
-    ],
-  },
-  {
     id: 'expense',
     cats: ['mern', 'tools'],
     grad: 'grad-3',
     badge: 'MERN Finance',
     icon: '💰',
     year: 'Mar. 2026',
-    title: 'Family Expense Tracker',
+    title: 'ExpenseIQ — Family Expense Tracker',
+    image: '/assets/projects/expense.png',
+    previewLabel: 'Personal & Family Finance Analytics',
+    previewStats: ['10+ REST APIs', 'Chart.js', 'PDF Reports'],
     shortDesc:
-      'Built a full-stack MERN expense tracker with secure authentication and user-specific expense management. Developed 10+ RESTful APIs for expense CRUD, profile management, and monthly filtering. Integrated Cloudinary, PDF export, and deployed using Render and Vercel.',
+      'Full-stack expense tracker with secure authentication, 10+ RESTful APIs for expense CRUD and monthly filtering, Chart.js analytics, Cloudinary uploads, and PDF export deployed on Render & Vercel.',
     fullDesc:
       'Full-stack MERN expense tracker with secure authentication, user-specific expense management, and visual financial insights.',
-    cardTags: ['PostgreSQL', 'Express.js', 'Node.js', 'Chart.js', 'Cloudinary', 'jsPDF'],
+    cardTags: ['PostgreSQL', 'Express.js', 'Node.js', 'Chart.js', 'jsPDF'],
     modalTags: ['PostgreSQL', 'Express.js', 'React.js', 'Node.js', 'Chart.js', 'Cloudinary', 'jsPDF'],
     features: [
       '10+ RESTful APIs for expense CRUD, profile updates, and monthly filtering',
@@ -164,6 +167,34 @@ export const PROJECTS = [
     ],
   },
   {
+    id: 'shopsphere',
+    cats: ['mern'],
+    grad: 'grad-4',
+    badge: 'MERN E-Commerce',
+    icon: '🛍️',
+    year: '2026',
+    title: 'ShopSphere — E-Commerce Platform',
+    image: '/assets/projects/shopsphere.jpg',
+    previewLabel: 'Full-Stack MERN Storefront',
+    previewStats: ['Cart & Wishlist', 'Payments', 'Admin Analytics'],
+    shortDesc:
+      'Full-stack MERN e-commerce application featuring product catalog, JWT authentication, cart & wishlist management, order tracking, payment integration, and an admin analytics dashboard.',
+    fullDesc:
+      'Full-stack MERN e-commerce platform with customer storefront, cart, wishlist, order lifecycle, payment integration, and admin analytics dashboard.',
+    cardTags: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+    modalTags: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'JWT Auth', 'Admin Dashboard'],
+    features: [
+      'Responsive product storefront with category browsing, search, and wishlist',
+      'Persistent cart, checkout workflow, and order history tracking',
+      'Role-based admin dashboard for product inventory and sales analytics',
+    ],
+    liveUrl: null,
+    sourceUrl: 'https://github.com/shekhar847',
+    modalLinks: [
+      { label: 'Source Code ⌂', href: 'https://github.com/shekhar847', primary: true },
+    ],
+  },
+  {
     id: 'ums',
     cats: ['mern'],
     grad: 'grad-1',
@@ -171,8 +202,11 @@ export const PROJECTS = [
     icon: '🎓',
     year: 'Dec. 2025',
     title: 'University Management Web Application',
+    image: '/assets/projects/ums.jpg',
+    previewLabel: 'Admissions & Academic Records ERP',
+    previewStats: ['MVC Architecture', 'PostgreSQL', 'CRUD Portal'],
     shortDesc:
-      'Developed a full-stack university management system for admissions, courses, and student records. Built RESTful APIs with Express.js and implemented CRUD operations using PostgreSQL. Designed a responsive React.js frontend following MVC architecture.',
+      'Full-stack university management system for admissions, courses, and student records. Built RESTful APIs with Express.js and PostgreSQL alongside a responsive React.js MVC frontend.',
     fullDesc:
       'Full-stack university management platform designed for handling admissions, course catalogs, and student records.',
     cardTags: ['React.js', 'Express.js', 'Node.js', 'PostgreSQL'],
@@ -190,6 +224,36 @@ export const PROJECTS = [
     ],
   },
   {
+    id: 'acme',
+    cats: ['ai', 'mern'],
+    grad: 'grad-5',
+    badge: 'Agentic AI',
+    icon: '💳',
+    year: 'Aug. 2026',
+    title: 'ACME-IN — Agentic AI Credit Core',
+    image: '/assets/projects/acme.jpg',
+    previewLabel: 'Autonomous Credit Intelligence',
+    previewStats: ['NTC Scoring', 'Dispute Agents', 'FastAPI + React'],
+    shortDesc:
+      'Autonomous Agentic AI credit intelligence platform moving from passive credit checks to continuous agentic management — featuring NTC trust scoring, automated bureau error disputes, and pre-default coaching.',
+    fullDesc:
+      'Autonomous Agentic AI credit intelligence platform moving from passive credit checks to continuous agentic credit management and user advocacy.',
+    cardTags: ['Agentic AI 2.0', 'React.js', 'FastAPI', 'Node.js', 'Tailwind'],
+    modalTags: ['Agentic AI 2.0', 'React.js', 'Python / FastAPI', 'Node.js', 'Tailwind CSS', 'Vercel & Render'],
+    features: [
+      'NTC (New-to-Credit) alternative trust scoring engine',
+      'Automated credit bureau error dispute detection & drafting',
+      'AI-driven interest rate negotiation & pre-default coaching workflows',
+      'Full-stack React frontend connected to Python/FastAPI & Node.js microservices',
+    ],
+    liveUrl: 'https://acme-in.vercel.app',
+    sourceUrl: 'https://github.com/shekhar847',
+    modalLinks: [
+      { label: 'Live Demo ↗', href: 'https://acme-in.vercel.app', primary: true },
+      { label: 'Source ⌂', href: 'https://github.com/shekhar847' },
+    ],
+  },
+  {
     id: 'marketing',
     cats: ['mern'],
     grad: 'grad-2',
@@ -197,8 +261,11 @@ export const PROJECTS = [
     icon: '📈',
     year: 'Aug. 2024',
     title: 'Digital Marketing Landing Page',
+    image: '/assets/projects/marketing.jpg',
+    previewLabel: 'Campaign & Lead Capture Web App',
+    previewStats: ['Bootstrap UI', 'MongoDB', 'Express API'],
     shortDesc:
-      'Built a responsive MERN web application with React.js frontend and Express.js backend. Integrated RESTful APIs with MongoDB and designed reusable Bootstrap UI components.',
+      'Responsive MERN web application with React.js frontend, Express.js backend, MongoDB RESTful APIs, and reusable Bootstrap UI components.',
     fullDesc:
       'Responsive MERN web application featuring an interactive marketing storefront backed by Express.js and MongoDB.',
     cardTags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Bootstrap'],
@@ -217,25 +284,22 @@ export const PROJECTS = [
   },
 ];
 
-export const EDUCATION = [
+export const EXPERIENCE_CARDS = [
   {
-    degree: 'Master of Computer Applications (MCA) — Pursuing',
-    year: 'Aug. 2025 – June 2027',
-    institute: 'M.I.T, Moradabad',
+    tag: 'INTERNSHIP',
+    role: 'Web Development Intern',
+    org: 'Nexorium EdTech',
+    meta: 'June 2026 – July 2026  ·  Remote / On-site',
+    desc: 'Developed multiple full-stack web applications using the MERN stack, built responsive React frontends, secure RESTful APIs with authentication, and deployed production builds via Vercel and Render.',
+    skills: ['MERN', 'React.js', 'Node.js', 'Express.js', 'MongoDB', 'MySQL', 'MVC'],
   },
   {
-    degree: 'Bachelor of Computer Applications (BCA)',
-    year: 'Aug. 2022 – June 2025',
-    institute: 'D.I.S.T, Dhampur',
+    tag: 'CERTIFICATION & TRAINING',
+    role: 'Certificate of Internship',
+    org: 'Nexorium EdTech · Web Development',
+    meta: '01 Jun 2026 – 30 Jun 2026  ·  ID: NEX-INT-2026-MC02',
+    desc: 'Awarded official Certificate of Internship for completing professional Web Development training with strong technical proficiency, version control via Git/GitHub, and end-to-end full-stack delivery.',
+    link: { label: 'View Certificate ↗', href: '/assets/Nexorium_Certificate_Shekhar_Kumar.pdf' },
+    skills: ['Full Stack', 'REST APIs', 'Git / GitHub', 'Vercel', 'Render'],
   },
-];
-
-export const COURSEWORK = [
-  'Object-Oriented Programming',
-  'Data Structures & Algorithms',
-  'Database Management Systems',
-  'Web Development',
-  'Software Engineering',
-  'Computer Networks',
-  'Cloud Computing',
 ];

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { GitHubIcon, LinkedInIcon } from './Icons';
 
-export default function Contact({ onToast }) {
+export default function Contact({ onToast, onCopyEmail }) {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState({ type: '', text: '' });
@@ -48,63 +48,16 @@ export default function Contact({ onToast }) {
       <div className="section-head">
         <span className="eyebrow">Get In Touch</span>
         <h2>
-          Contact <span className="grad-text">Me</span>
+          Let&apos;s <span className="grad-text">Connect</span>
         </h2>
+        <p className="section-sub">
+          Open to Full Stack Developer roles &amp; collaborations. Feel free to send a message anytime.
+        </p>
       </div>
-      <div className="contact-grid">
-        <div className="contact-left">
-          <h3>Let&apos;s work together</h3>
-          <p>
-            I&apos;m actively looking for entry-level Full Stack Developer opportunities. Whether you have a project in
-            mind or just want to connect — my inbox is always open.
-          </p>
-          <a href="mailto:shekhar32542@gmail.com" className="contact-card">
-            <span className="contact-ico">✉️</span>
-            <div>
-              <span className="contact-label">WRITE AN EMAIL</span>
-              <span className="contact-value">shekhar32542@gmail.com</span>
-            </div>
-          </a>
-          <a href="tel:+918475903027" className="contact-card">
-            <span className="contact-ico">📞</span>
-            <div>
-              <span className="contact-label">CALL ME</span>
-              <span className="contact-value">+91 8475903027</span>
-            </div>
-          </a>
-          <div className="contact-card">
-            <span className="contact-ico">📍</span>
-            <div>
-              <span className="contact-label">LOCATION</span>
-              <span className="contact-value">Sherkot, Bijnor, Uttar Pradesh</span>
-            </div>
-          </div>
-          <div className="contact-social">
-            <span className="contact-social-label">Connect via Social Media</span>
-            <div className="socials">
-              <a
-                href="https://github.com/shekhar847"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-btn"
-                aria-label="GitHub"
-              >
-                <GitHubIcon />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/shekhar-kumar-b5942323b"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-btn"
-                aria-label="LinkedIn"
-              >
-                <LinkedInIcon />
-              </a>
-            </div>
-          </div>
-        </div>
 
-        <form className="contact-form" id="contactForm" onSubmit={handleSubmit}>
+      <div className="contact-centered-wrap">
+        <form className="contact-form contact-card-centered" id="contactForm" onSubmit={handleSubmit}>
+          <h3 className="contact-form-title">Send Me a Message</h3>
           <input type="hidden" name="_subject" value="New message from Portfolio Website" />
           <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
           <label>
@@ -123,11 +76,45 @@ export default function Contact({ onToast }) {
             Your Message *
             <textarea rows={5} name="message" value={form.message} onChange={handleChange} required />
           </label>
-          <button type="submit" className="btn btn-primary btn-full" disabled={sending}>
-            {sending ? 'Sending...' : 'Send Message ➤'}
-          </button>
-          <p className={`form-status${status.type ? ` ${status.type}` : ''}`}>{status.text}</p>
+          <div className="contact-submit-row">
+            <button type="submit" className="btn btn-primary" disabled={sending}>
+              {sending ? 'Sending...' : 'Send Message ↗'}
+            </button>
+          </div>
+          {status.text && <p className={`form-status ${status.type}`}>{status.text}</p>}
         </form>
+
+        <div className="contact-quick-strip">
+          <button
+            type="button"
+            className="quick-chip"
+            onClick={() => onCopyEmail?.('shekhar32542@gmail.com')}
+          >
+            ✉️ shekhar32542@gmail.com
+          </button>
+          <a href="tel:+918475903027" className="quick-chip">
+            📞 +91 8475903027
+          </a>
+          <span className="quick-chip">📍 Bijnor, Uttar Pradesh</span>
+          <a
+            href="https://github.com/shekhar847"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-btn"
+            aria-label="GitHub"
+          >
+            <GitHubIcon />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/shekhar-kumar-b5942323b"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="social-btn"
+            aria-label="LinkedIn"
+          >
+            <LinkedInIcon />
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -30,7 +30,7 @@ export default function Navbar({
           Shekhar <span className="dot">.</span>
         </a>
         <ul className={`nav-links${menuOpen ? ' open' : ''}`} id="navLinks">
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.filter((item) => item.id !== 'contact').map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
@@ -61,6 +61,13 @@ export default function Navbar({
           >
             <ThemeIcon isLight={theme === 'light'} />
           </button>
+          <a
+            href="#contact"
+            className="nav-talk-btn"
+            onClick={(e) => handleLinkClick(e, 'contact')}
+          >
+            LET&apos;S TALK
+          </a>
           <button
             type="button"
             className="hamburger"

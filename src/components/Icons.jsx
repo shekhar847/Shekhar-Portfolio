@@ -47,3 +47,73 @@ export function ThemeIcon({ isLight }) {
     </svg>
   );
 }
+
+const BADGE_LABELS = {
+  html: '5',
+  css: '3',
+  js: 'JS',
+  java: '☕',
+  python: 'Py',
+  sql: 'SQL',
+  react: '⚛',
+  node: 'Node',
+  express: 'Ex',
+  spring: '🍃',
+  fastapi: '⚡',
+  bootstrap: 'B',
+  mongodb: '🍃',
+  mysql: '🐬',
+  postgres: '🐘',
+  git: '⌥',
+  postman: '🚀',
+  railway: '🚆',
+  vercel: '▲',
+  docker: '🐳',
+};
+
+function PostmanLogo() {
+  return (
+    <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#FF6C37" />
+      <g transform="rotate(-42 32 32)">
+        <circle cx="46" cy="32" r="6" fill="#FFFFFF" />
+        <rect x="24" y="26.5" width="14" height="11" rx="4.5" fill="#FFFFFF" />
+        <path d="M24 29L11 32L24 35Z" fill="#FFFFFF" />
+        <path d="M27 26.5L21 20.5L32 26.5Z" fill="#FFFFFF" opacity="0.88" />
+        <circle cx="47.2" cy="31" r="1.4" fill="#FF6C37" />
+      </g>
+    </svg>
+  );
+}
+
+export function TechBadgeIcon({ iconKey, color }) {
+  if (iconKey === 'postman') {
+    return (
+      <span
+        className="skill-tile-badge"
+        style={{
+          '--badge-color': color,
+          background: `${color}1f`,
+          borderColor: `${color}66`,
+        }}
+      >
+        <PostmanLogo />
+      </span>
+    );
+  }
+
+  const sym = BADGE_LABELS[iconKey] || '◆';
+  return (
+    <span
+      className="skill-tile-badge"
+      style={{
+        '--badge-color': color,
+        background: `${color}1f`,
+        borderColor: `${color}66`,
+        color: color,
+      }}
+    >
+      {sym}
+    </span>
+  );
+}

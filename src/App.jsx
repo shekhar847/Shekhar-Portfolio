@@ -3,12 +3,9 @@ import ConstellationCanvas from './components/ConstellationCanvas';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import Education from './components/Education';
-import Certifications from './components/Certifications';
-import ResumeSection from './components/ResumeSection';
+import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { CommandPaletteModal, ProjectModal, ResumeModal, Toast } from './components/Modals';
@@ -29,7 +26,6 @@ export default function App() {
     toastTimerRef.current = setTimeout(() => setToastMsg(''), 2300);
   }, []);
 
-  // Sync theme class with document.body & localStorage
   useEffect(() => {
     document.body.classList.toggle('light', theme === 'light');
     localStorage.setItem('portfolio_theme', theme);
@@ -70,7 +66,6 @@ export default function App() {
     }
   }, []);
 
-  // Scroll Progress Bar
   useEffect(() => {
     const onScroll = () => {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -82,7 +77,6 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Scroll-Spy & Reveal Animations
   useEffect(() => {
     const sections = document.querySelectorAll('.page-section');
     const spyObserver = new IntersectionObserver(
@@ -98,7 +92,7 @@ export default function App() {
     sections.forEach((sec) => spyObserver.observe(sec));
 
     const revealTargets = document.querySelectorAll(
-      '.section-head, .info-card, .skill-card, .exp-item, .edu-item, .cert-card, .resume-card, .coursework-card'
+      '.section-head, .about-card-box, .journey-block, .exp-box-card, .contact-card-centered'
     );
     revealTargets.forEach((el, idx) => {
       el.classList.add('reveal-target');
@@ -124,7 +118,6 @@ export default function App() {
     };
   }, []);
 
-  // Lock body scroll when modal is open & handle Ctrl+K / Escape
   useEffect(() => {
     const anyModalOpen = Boolean(activeProject || isCmdOpen || isResumeOpen);
     document.body.style.overflow = anyModalOpen ? 'hidden' : '';
@@ -164,13 +157,10 @@ export default function App() {
       <main>
         <Hero onNavigate={navigateTo} onPreviewResume={() => setIsResumeOpen(true)} />
         <About onCopyEmail={copyText} />
-        <Experience onNavigate={navigateTo} />
         <Skills />
         <Projects onOpenProject={(project) => setActiveProject(project)} />
-        <Education />
-        <Certifications />
-        <ResumeSection onPreviewResume={() => setIsResumeOpen(true)} />
-        <Contact onToast={showToast} />
+        <Experience />
+        <Contact onToast={showToast} onCopyEmail={copyText} />
       </main>
 
       <Footer

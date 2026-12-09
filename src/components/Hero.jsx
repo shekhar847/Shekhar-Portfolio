@@ -60,39 +60,38 @@ export default function Hero({ onNavigate, onPreviewResume }) {
     >
       <div className="hero-inner">
         <div className="hero-left">
-          <div className="badge">
-            <span className="badge-dot" /> Open to Full-time &amp; Internship Roles
-          </div>
+          <div className="hero-eyebrow">HELLO, I&apos;M</div>
           <h1>
-            Hi, I&apos;m <span className="grad-text">Shekhar Kumar</span>
+            <span className="grad-text">Shekhar Kumar</span>
           </h1>
           <h2 className="hero-role">
-            I am a <span className="grad-text-2">{typedRole}</span>
+            <span className="grad-text-2">{typedRole}</span>
             <span className="type-caret" aria-hidden="true">|</span>
           </h2>
           <p className="hero-desc">
-            I build scalable, production-grade web applications with Java / Spring Boot, MERN &amp; AI stacks — clean
-            architecture, RESTful APIs, and responsive, interactive interfaces.
+            I build scalable, production-grade web applications with Java / Spring Boot, MERN &amp; AI stacks. I enjoy
+            turning ideas into functional digital experiences through clean architecture, RESTful APIs, and responsive,
+            interactive interfaces.
           </p>
           <div className="hero-btns">
             <a
               href="#projects"
-              className="btn btn-primary"
+              className="btn btn-primary btn-pill"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('projects');
               }}
             >
-              View My Work ↗
+              Explore My Work ↗
             </a>
-            <button type="button" className="btn btn-ghost" onClick={onPreviewResume}>
-              Preview Resume ⌾
+            <button type="button" className="btn btn-ghost btn-pill" onClick={onPreviewResume}>
+              RESUME
             </button>
-            <a href="/assets/resume.pdf" download className="btn btn-outline">
+            <a href="/assets/resume.pdf" download className="btn btn-outline btn-pill">
               Download ⇩
             </a>
           </div>
-          <div className="hero-footer">
+          <div className="hero-socials-row">
             <div className="socials">
               <a
                 href="https://github.com/shekhar847"
@@ -138,15 +137,19 @@ export default function Hero({ onNavigate, onPreviewResume }) {
         </div>
 
         <div className="hero-right">
-          <div
-            className="avatar-ring"
-            style={avatarTransform ? { transform: avatarTransform } : undefined}
-          >
-            <div className="avatar-circle">
-              <img src="/assets/Shekhar_Kumar.jpeg" alt="Shekhar Kumar" />
+          <div className="hero-portrait-wrap">
+            <span className="portrait-orbit orbit-1" aria-hidden="true" />
+            <span className="portrait-orbit orbit-2" aria-hidden="true" />
+            <div
+              className="avatar-ring"
+              style={avatarTransform ? { transform: avatarTransform } : undefined}
+            >
+              <div className="avatar-circle">
+                <img src="/assets/Shekhar_Kumar.jpeg" alt="Shekhar Kumar" />
+              </div>
+              <span className="float-badge fb-1">&lt;/&gt; Java &amp; MERN</span>
+              <span className="float-badge fb-2">▤ REST &amp; AI APIs</span>
             </div>
-            <span className="float-badge fb-1">&lt;/&gt; Java &amp; MERN</span>
-            <span className="float-badge fb-2">▤ REST &amp; AI APIs</span>
           </div>
         </div>
       </div>

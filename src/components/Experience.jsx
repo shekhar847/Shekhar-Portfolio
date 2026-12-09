@@ -1,44 +1,43 @@
-export default function Experience({ onNavigate }) {
+import { EXPERIENCE_CARDS } from '../data/portfolioData';
+
+export default function Experience() {
   return (
     <section className="section page-section" id="experience">
       <div className="section-head">
-        <span className="eyebrow">Where I&apos;ve Worked</span>
+        <span className="eyebrow">Growth &amp; Milestones</span>
         <h2>
-          My <span className="grad-text">Experience</span>
+          Experience &amp; <span className="grad-text">Learning</span>
         </h2>
+        <p className="section-sub">My professional journey, internship experience, and technical certifications.</p>
       </div>
-      <div className="exp-list">
-        <div className="exp-item">
-          <div className="exp-dot" />
-          <div className="exp-content">
-            <div className="exp-top">
-              <div>
-                <h3 className="exp-role">Web Development Intern</h3>
-                <span className="exp-company">Nexorium EdTech</span>
-              </div>
-              <span className="exp-duration">June 2026 – July 2026</span>
-            </div>
-            <ul className="exp-points">
-              <li>Developed multiple full-stack web applications using the MERN stack during internship projects.</li>
-              <li>Built responsive frontends, RESTful APIs, authentication systems, and integrated MongoDB/MySQL databases.</li>
-              <li>Used Git/GitHub for version control and deployed applications using Vercel and Render while following MVC architecture.</li>
-              <li>
-                Awarded Certificate of Internship — see{' '}
-                <a
-                  href="#certifications"
-                  className="link-primary"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('certifications');
-                  }}
-                >
-                  Certifications
+
+      <div className="exp-cards-grid">
+        {EXPERIENCE_CARDS.map((card) => (
+          <div className="exp-box-card" key={card.role}>
+            <span className="exp-pill-tag">{card.tag}</span>
+            <h3 className="exp-box-role">{card.role}</h3>
+            <div className="exp-box-org">{card.org}</div>
+            <div className="exp-box-meta">{card.meta}</div>
+            <p className="exp-box-desc">{card.desc}</p>
+            {card.link && (
+              <div className="exp-box-link-row">
+                <a href={card.link.href} target="_blank" rel="noopener noreferrer" className="link-primary">
+                  {card.link.label}
                 </a>
-                .
-              </li>
-            </ul>
+              </div>
+            )}
+            <div className="exp-box-footer">
+              <span className="exp-skills-label">Technologies &amp; Skills</span>
+              <div className="project-tags">
+                {card.skills.map((sk) => (
+                  <span className="tech-pill" key={sk}>
+                    {sk}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );
