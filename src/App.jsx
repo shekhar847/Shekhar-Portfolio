@@ -92,7 +92,7 @@ export default function App() {
     sections.forEach((sec) => spyObserver.observe(sec));
 
     const revealTargets = document.querySelectorAll(
-      '.section-head, .about-card-box, .journey-block, .exp-box-card, .contact-card-centered'
+      '.section-head, .about-card-box, .meta-row, .journey-block, .journey-item, .exp-box-card, .contact-card-centered, .contact-quick-strip'
     );
     revealTargets.forEach((el, idx) => {
       el.classList.add('reveal-target');

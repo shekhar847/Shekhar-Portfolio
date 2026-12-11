@@ -33,9 +33,13 @@ export default function Skills() {
         ))}
       </div>
 
-      <div className="skill-tiles-grid">
-        {visibleSkills.map((skill) => (
-          <div className="skill-tile in-view" key={skill.name}>
+      <div className="skill-tiles-grid" key={activeTab}>
+        {visibleSkills.map((skill, idx) => (
+          <div
+            className="skill-tile skill-tile-anim in-view"
+            style={{ '--stagger': `${idx * 32}ms` }}
+            key={skill.name}
+          >
             <TechBadgeIcon iconKey={skill.iconKey} color={skill.color} />
             <span className="skill-tile-name">{skill.name}</span>
           </div>

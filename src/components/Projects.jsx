@@ -115,6 +115,7 @@ function ProjectCard({ project, onOpenProject }) {
 export default function Projects({ onOpenProject }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const [startIdx, setStartIdx] = useState(0);
+  const [slideDir, setSlideDir] = useState('next');
   const [perPage, setPerPage] = useState(() => (window.innerWidth <= 980 ? (window.innerWidth <= 640 ? 1 : 2) : 3));
 
   useEffect(() => {
@@ -133,12 +134,19 @@ export default function Projects({ onOpenProject }) {
   const visibleProjects = filtered.slice(safeStart, safeStart + perPage);
 
   const handleFilterChange = (key) => {
+    setSlideDir('next');
     setActiveFilter(key);
     setStartIdx(0);
   };
 
-  const handlePrev = () => setStartIdx((prev) => (prev <= 0 ? maxStart : prev - 1));
-  const handleNext = () => setStartIdx((prev) => (prev >= maxStart ? 0 : prev + 1));
+  const handlePrev = () => {
+    setSlideDir('prev');
+    setStartIdx((prev) => (prev <= 0 ? maxStart : prev - 1));
+  };
+  const handleNext = () => {
+    setSlideDir('next');
+    setStartIdx((prev) => (prev >= maxStart ? 0 : prev + 1));
+  };
 
   return (
     <section className="section page-section" id="projects">
@@ -177,7 +185,7 @@ export default function Projects({ onOpenProject }) {
           </button>
         )}
 
-        <div className="projects-grid">
+        <div className={`projects-grid carousel-anim-${slideDir}`} key={`${activeFilter}-${safeStart}`}>
           {visibleProjects.map((project) => (
             <ProjectCard key={project.id} project={project} onOpenProject={onOpenProject} />
           ))}
@@ -202,7 +210,10 @@ export default function Projects({ onOpenProject }) {
               key={idx}
               type="button"
               className={`carousel-dot${safeStart === idx ? ' active' : ''}`}
-              onClick={() => setStartIdx(idx)}
+              onClick={() => {
+                setSlideDir(idx >= safeStart ? 'next' : 'prev');
+                setStartIdx(idx);
+              }}
               aria-label={`Slide ${idx + 1}`}
             />
           ))}

@@ -5,7 +5,23 @@ import { EmailIcon, GitHubIcon, LinkedInIcon } from './Icons';
 export default function Hero({ onNavigate, onPreviewResume }) {
   const [typedRole, setTypedRole] = useState(HERO_ROLES[0]);
   const [avatarTransform, setAvatarTransform] = useState('');
+  const [yearsCount, setYearsCount] = useState(0);
+  const [projectsCount, setProjectsCount] = useState(0);
   const sectionRef = useRef(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const totalFrames = 28;
+    const timer = setInterval(() => {
+      frame++;
+      const progress = Math.min(1, frame / totalFrames);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setYearsCount(Math.round(eased * 5));
+      setProjectsCount(Math.round(eased * 6));
+      if (frame >= totalFrames) clearInterval(timer);
+    }, 30);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let rIdx = 0;
@@ -60,20 +76,20 @@ export default function Hero({ onNavigate, onPreviewResume }) {
     >
       <div className="hero-inner">
         <div className="hero-left">
-          <div className="hero-eyebrow">HELLO, I&apos;M</div>
-          <h1>
+          <div className="hero-eyebrow hero-anim" style={{ '--d': '0ms' }}>HELLO, I&apos;M</div>
+          <h1 className="hero-anim" style={{ '--d': '70ms' }}>
             <span className="grad-text">Shekhar Kumar</span>
           </h1>
-          <h2 className="hero-role">
+          <h2 className="hero-role hero-anim" style={{ '--d': '140ms' }}>
             <span className="grad-text-2">{typedRole}</span>
             <span className="type-caret" aria-hidden="true">|</span>
           </h2>
-          <p className="hero-desc">
+          <p className="hero-desc hero-anim" style={{ '--d': '210ms' }}>
             I build scalable, production-grade web applications with Java / Spring Boot, MERN &amp; AI stacks. I enjoy
             turning ideas into functional digital experiences through clean architecture, RESTful APIs, and responsive,
             interactive interfaces.
           </p>
-          <div className="hero-btns">
+          <div className="hero-btns hero-anim" style={{ '--d': '280ms' }}>
             <a
               href="#projects"
               className="btn btn-primary btn-pill"
@@ -91,7 +107,7 @@ export default function Hero({ onNavigate, onPreviewResume }) {
               Download ⇩
             </a>
           </div>
-          <div className="hero-socials-row">
+          <div className="hero-socials-row hero-anim" style={{ '--d': '350ms' }}>
             <div className="socials">
               <a
                 href="https://github.com/shekhar847"
@@ -117,7 +133,7 @@ export default function Hero({ onNavigate, onPreviewResume }) {
             </div>
             <div className="hero-stats">
               <div className="stat">
-                <span className="stat-num">5+</span>
+                <span className="stat-num">{yearsCount}+</span>
                 <span className="stat-label">
                   YEARS
                   <br />
@@ -125,7 +141,7 @@ export default function Hero({ onNavigate, onPreviewResume }) {
                 </span>
               </div>
               <div className="stat">
-                <span className="stat-num">6+</span>
+                <span className="stat-num">{projectsCount}+</span>
                 <span className="stat-label">
                   LIVE
                   <br />
@@ -136,7 +152,7 @@ export default function Hero({ onNavigate, onPreviewResume }) {
           </div>
         </div>
 
-        <div className="hero-right">
+        <div className="hero-right hero-portrait-anim">
           <div className="hero-portrait-wrap">
             <span className="portrait-orbit orbit-1" aria-hidden="true" />
             <span className="portrait-orbit orbit-2" aria-hidden="true" />
