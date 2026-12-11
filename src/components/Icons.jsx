@@ -56,7 +56,7 @@ const BADGE_LABELS = {
   python: 'Py',
   sql: 'SQL',
   react: '⚛',
-  node: 'Node',
+  node: 'JS',
   express: 'Ex',
   spring: '🍃',
   fastapi: '⚡',

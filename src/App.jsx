@@ -157,7 +157,7 @@ export default function App() {
       <main>
         <Hero onNavigate={navigateTo} onPreviewResume={() => setIsResumeOpen(true)} />
         <About onCopyEmail={copyText} />
-        <Skills />
+        <Skills onOpenProject={(project) => setActiveProject(project)} />
         <Projects onOpenProject={(project) => setActiveProject(project)} />
         <Experience />
         <Contact onToast={showToast} onCopyEmail={copyText} />

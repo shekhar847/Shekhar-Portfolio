@@ -2133,23 +2133,140 @@ body.light .journey-node {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 24px 16px;
+  padding: 22px 16px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   text-align: center;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
   backdrop-filter: blur(10px);
-  transition: transform .22s, border-color .22s, box-shadow .22s;
+  transition: transform .22s, border-color .22s, box-shadow .22s, background .22s;
 }
-.skill-tile:hover {
+.skill-tile:hover,
+.skill-tile.active {
   transform: translateY(-5px);
   border-color: var(--teal);
-  box-shadow: 0 16px 32px -18px rgba(200, 241, 53, .4);
+  box-shadow: 0 16px 32px -18px rgba(200, 241, 53, .45);
 }
-body.light .skill-tile:hover {
-  box-shadow: 0 16px 32px -18px rgba(106, 181, 0, .35);
+.skill-tile.active {
+  background: rgba(200, 241, 53, .08);
+}
+body.light .skill-tile:hover,
+body.light .skill-tile.active {
+  box-shadow: 0 16px 32px -18px rgba(106, 181, 0, .38);
+}
+body.light .skill-tile.active {
+  background: rgba(106, 181, 0, .09);
+}
+.skill-tile-hint {
+  font-size: .7rem;
+  font-weight: 600;
+  color: var(--text-mute);
+  transition: color .2s;
+}
+.skill-tile:hover .skill-tile-hint,
+.skill-tile.active .skill-tile-hint {
+  color: var(--teal);
+}
+.skill-spotlight {
+  background: var(--card);
+  border: 1px solid var(--teal);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(12px);
+  animation: skillPopIn .3s cubic-bezier(.22,1,.36,1) forwards;
+}
+.skill-spot-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.skill-spot-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 240px;
+}
+.skill-spot-title h3 {
+  font-size: 1.08rem;
+  color: var(--teal);
+  margin-bottom: 4px;
+}
+.skill-spot-title p {
+  font-size: .86rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.skill-spot-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.skill-spot-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card-solid);
+  color: var(--text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .2s;
+}
+.skill-spot-close:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.skill-spot-projects {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.skill-spot-label {
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.skill-spot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skill-proj-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card-solid);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .2s;
+}
+.skill-proj-chip:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  transform: translateY(-1px);
 }
 .skill-tile-badge {
   width: 52px;
